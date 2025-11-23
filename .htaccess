@@ -1,0 +1,10 @@
+RewriteEngine On
+
+# Remove .php extension
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.php -f
+RewriteRule ^(.*)$ $1.php [L]
+
+# Handle admin folder similarly if needed directly (though usually inheritance handles it)
+# But for clarity or specific sub-rules:
+# RewriteRule ^admin/(.*)$ admin/$1.php [L] # This might conflict if not careful, stick to generic rule above
